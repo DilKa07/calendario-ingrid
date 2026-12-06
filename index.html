@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Adviento para Ingrid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
+
+  <!-- Pantalla de entrada con puerta -->
+  <section id="door-screen" class="door-screen" aria-label="Puerta de entrada al calendario">
+    <div class="door-stage">
+      <p class="door-kicker" id="door-kicker">LLEGA DICIEMBRE ✨</p>
+      <h1 class="door-title" id="door-title">Dilmer te espera dentro</h1>
+
+      <div id="door-photo-wrap" class="door-photo-wrap">
+        <img
+          id="door-photo"
+          src="IMG/foto-puerta.jpeg"
+          alt="Recuerdo de Ingrid y Dilmer"
+          class="door-photo"
+          onerror="this.parentElement.style.display='none'"
+        />
+      </div>
+
+      <button type="button" id="open-door-btn" class="door-frame" aria-label="Toca la puerta para entrar">
+        <span class="door-glow"></span>
+        <span class="door-leaf">
+          <span class="door-wreath" aria-hidden="true">🎄</span>
+          <span class="door-name-badge" id="door-badge">Ingrid</span>
+          <span class="door-knob" aria-hidden="true"></span>
+        </span>
+      </button>
+
+      <p class="door-hint">Toca la puerta para entrar</p>
+    </div>
+  </section>
+
+  <!-- Vista principal del calendario -->
+  <main id="calendar-app" class="calendar-app hidden">
+    <header class="top-bar">
+      <div class="status-pills">
+        <span class="pill" id="today-pill">Hoy: —</span>
+        <span class="pill pill-gold" id="countdown-pill">— días hasta Navidad</span>
+      </div>
+      <!-- <div class="top-actions">
+        <button type="button" id="music-toggle-btn" class="chip-btn hidden" title="Activar o pausar música">
+          🎵 Música: Off
+        </button>
+        <button type="button" id="preview-toggle-btn" class="chip-btn" title="Alternar vista previa de todos los días">
+          Modo: Real
+        </button>
+        <button type="button" id="customize-open-btn" class="chip-btn chip-gold">
+          ✏️ Personalizar
+        </button>
+      </div> -->
+    </header>
+
+    <section class="hero-header">
+      <p class="hero-kicker">CUENTA HASTA NAVIDAD</p>
+      <h1 class="hero-recipient" id="hero-recipient">Ingrid</h1>
+      <p class="hero-subtitle" id="hero-subtitle">24 sorpresas para recordarte cuánto me importas</p>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">0 de 25 cajitas abiertas</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gifts-grid" id="gifts-grid" aria-label="Cajitas del calendario de adviento"></section>
+
+    <footer class="bottom-panel">
+      <h2 class="bottom-title">Que no se te pase ningún día</h2>
+      <p class="bottom-desc">
+        Activa un recordatorio diario a las 8:00 a.m. hasta Navidad, y ten tu calendario siempre a tu toque.
+      </p>
+      <div class="bottom-buttons">
+        <button type="button" id="reminder-btn" class="action-btn btn-primary">
+          ⏰ Recordarme cada día
+        </button>
+        <button type="button" id="homescreen-btn" class="action-btn btn-secondary">
+          📱 Ponerlo en mi pantalla
+        </button>
+      </div>
+      <p class="signoff" id="signoff-text">Con todo mi amor, Dilmer. Recuerda que a pesar de todo Te amo.</p>
+      <button type="button" id="reenter-door-btn" class="link-btn">Volver a la puerta de entrada</button>
+    </footer>
+  </main>
+
+  <!-- Modal de carta / sobre abierto -->
+  <div id="letter-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="modal-card letter-card">
+      <button type="button" class="modal-close" data-close="letter-modal" aria-label="Cerrar">✕</button>
+      <p class="modal-day-tag" id="letter-day-tag">DÍA 1 · 1 DE DICIEMBRE</p>
+      <h2 class="modal-title" id="letter-title">Empieza este diciembre contigo</h2>
+
+      <div id="envelope-stage" class="envelope-stage">
+        <button type="button" id="open-envelope-btn" class="envelope-box" aria-label="Toca el sobre para abrir">
+          <span class="envelope-flap"></span>
+          <span class="envelope-heart">💌</span>
+          <span class="envelope-cta">Toca el sobre para abrir</span>
+        </button>
+      </div>
+
+      <article id="letter-paper" class="letter-paper hidden">
+        <div class="letter-badge" id="letter-badge">Sorpresa del día</div>
+        <div id="letter-photo-wrap" class="letter-photo-wrap hidden">
+          <img id="letter-photo" src="" alt="" class="letter-photo" onerror="this.parentElement.classList.add('hidden')" />
+        </div>
+        <p class="letter-body" id="letter-body"></p>
+        <p class="letter-signature" id="letter-signature"></p>
+      </article>
+    </div>
+  </div>
+
+  <!-- Modal de cajita aún bloqueada -->
+  <div id="locked-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="locked-title">
+    <div class="modal-card locked-card">
+      <button type="button" class="modal-close" data-close="locked-modal" aria-label="Cerrar">✕</button>
+      <p class="modal-day-tag" id="locked-day-tag">DÍA 17</p>
+      <h2 class="modal-title" id="locked-title">Todavía no, Ingrid 😉</h2>
+      <div class="locked-gift-icon" aria-hidden="true">🎁</div>
+      <p class="locked-days-count" id="locked-days-count">16 días</p>
+      <p class="locked-subtext" id="locked-subtext">Esta cajita se abre el 17 de diciembre.</p>
+    </div>
+  </div>
+
+  <!-- Modal para poner en pantalla de inicio -->
+  <div id="homescreen-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hs-title">
+    <div class="modal-card info-card">
+      <button type="button" class="modal-close" data-close="homescreen-modal" aria-label="Cerrar">✕</button>
+      <h2 class="modal-title" id="hs-title">Ponlo en tu pantalla de inicio</h2>
+      <ol class="steps-list">
+        <li><strong>En iPhone / iPad (Safari):</strong> toca el botón <em>Compartir</em> y selecciona <strong>Agregar a inicio</strong>.</li>
+        <li><strong>En Android (Chrome):</strong> toca el menú de tres puntos ⋮ y elige <strong>Agregar a la pantalla principal</strong>.</li>
+        <li>Ábrelo cada mañana como una app para ver tu sorpresa del día.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Modal de personalización -->
+  <div id="customize-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="custom-title">
+    <div class="modal-card custom-card">
+      <button type="button" class="modal-close" data-close="customize-modal" aria-label="Cerrar">✕</button>
+      <h2 class="modal-title" id="custom-title">Personaliza el calendario</h2>
+      <form id="customize-form" class="custom-form">
+        <label class="field">
+          <span>Nombre de quien recibe</span>
+          <input type="text" id="input-recipient" maxlength="30" required />
+        </label>
+        <label class="field">
+          <span>Nombre de quien envía</span>
+          <input type="text" id="input-sender" maxlength="30" required />
+        </label>
+        <label class="field">
+          <span>Firma completa al final</span>
+          <input type="text" id="input-signoff" maxlength="120" required />
+        </label>
+        <label class="field">
+          <span>Subtítulo principal</span>
+          <input type="text" id="input-subtitle" maxlength="90" required />
+        </label>
+        <label class="field">
+          <span>Día a editar (1 – 25)</span>
+          <select id="select-day"></select>
+        </label>
+        <label class="field">
+          <span>Título del mensaje del día</span>
+          <input type="text" id="input-day-title" maxlength="70" required />
+        </label>
+        <label class="field">
+          <span>Carta / sorpresa del día</span>
+          <textarea id="input-day-message" rows="4" required></textarea>
+        </label>
+        <div class="custom-actions">
+          <button type="button" id="reset-defaults-btn" class="action-btn btn-secondary">Restaurar</button>
+          <button type="submit" class="action-btn btn-primary">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="/AUDIO/navidad.mpeg" type="audio/mpeg" />
+  </audio>
+  <audio id="birthday-music" preload="auto">
+    <source src="/AUDIO/cumple18.mpeg" type="audio/mpeg" />
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
